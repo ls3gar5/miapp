@@ -2,6 +2,14 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Notas importantes:
+
+1. **Reemplaza GTM-XXXXXXX** con tu ID real de Google Tag Manager
+2. **CSP 'unsafe-inline'**: Necesario para GTM, pero úsalo solo donde sea requerido
+3. **Testing**: Usa las herramientas de desarrollador de GTM para verificar que los eventos se envían correctamente
+4. **Producción**: Considera usar nonces o hashes en lugar de 'unsafe-inline' para mayor seguridad
+5. **HTTPS**: Asegúrate de que todas las URLs de GTM usen HTTPS en producción
+
 ## Available Scripts
 
 In the project directory, you can run:

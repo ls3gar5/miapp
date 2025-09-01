@@ -1,26 +1,64 @@
-import React from 'react';
-import logo from './logo.svg';
+import React, { useEffect } from 'react';
+import { GTMProvider, useGTMContext } from './contexts/GTMContext';
 import './App.css';
 
-function App() {
+const AppContent: React.FC = () => {
+  const { trackEvent, trackPageView } = useGTMContext();
+
+  useEffect(() => {
+    // Trackear la página inicial
+    trackPageView('/', 'Página Principal');
+  }, [trackPageView]);
+
+  const handleButtonClick = () => {
+    trackEvent('button_click', {
+      button_name: 'ejemplo_boton',
+      location: 'homepage'
+    });
+  };
+
+  const handlePurchase = () => {
+    trackEvent('purchase', {
+      transaction_id: 'T12345',
+      value: 25.25,
+      currency: 'EUR',
+      items: [
+        {
+          item_id: 'SKU123',
+          item_name: 'Producto Ejemplo',
+          category: 'Categoria1',
+          quantity: 1,
+          price: 25.25
+        }
+      ]
+    });
+  };
+
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+        <h1>React + TypeScript + GTM</h1>
+        <p>Aplicación configurada con Content Security Policy</p>
+        
+        <div style={{ margin: '20px 0' }}>
+          <button onClick={handleButtonClick} style={{ margin: '10px' }}>
+            Trackear Evento
+          </button>
+          <button onClick={handlePurchase} style={{ margin: '10px' }}>
+            Trackear Compra
+          </button>
+        </div>
       </header>
     </div>
   );
-}
+};
+
+const App: React.FC = () => {
+  return (
+    <GTMProvider gtmId="GTM-XXXXXXX">
+      <AppContent />
+    </GTMProvider>
+  );
+};
 
 export default App;
