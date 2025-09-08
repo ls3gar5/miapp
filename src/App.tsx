@@ -4,7 +4,7 @@ import './App.css';
 
 const AppContent: React.FC = () => {
   const { trackEvent, trackPageView } = useGTMContext();
-
+  
   useEffect(() => {
     // Trackear la página inicial
     trackPageView('/', 'Página Principal');
@@ -54,6 +54,9 @@ const AppContent: React.FC = () => {
 };
 
 const App: React.FC = () => {
+  const sha256gtm = "sha256-+Zt0j6nQ7l8U6Y5k5jvV0X1f5y4H3xZ1Z2+3y4H3xZ1=";
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const gtm = `'${sha256gtm}'`;
   return (
     <GTMProvider gtmId="GTM-XXXXXXX">
       <AppContent />

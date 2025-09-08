@@ -8,12 +8,13 @@
   <!-- Content Security Policy para GTM -->
   <meta http-equiv="Content-Security-Policy" content="
     default-src 'self';
-    script-src 'self' 'nonce-random123'
+    script-src 'self' 
+      'sha256-wlwUEnaHpOR1cOLiJpP3kFt/K2qcjQbzxldrSZDDzp8='
       https://www.googletagmanager.com
       https://www.google-analytics.com
       https://ssl.google-analytics.com
       https://tagmanager.google.com;
-    img-src 'self' data: blob:
+    img-src 'self' 
       https://www.google-analytics.com
       https://www.googletagmanager.com
       https://ssl.google-analytics.com
@@ -38,11 +39,11 @@
   <meta name="description" content="App React con GTM y CSP" />
   
   <!-- Google Tag Manager -->
-  <script nonce="random123">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+  })(window,document,'script','dataLayer','GTM-11111');</script>
   <!-- End Google Tag Manager -->
   
   <title>React App con GTM</title>
