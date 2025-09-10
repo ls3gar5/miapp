@@ -9,7 +9,7 @@
   <meta http-equiv="Content-Security-Policy" content="
     default-src 'self';
     script-src 'self' 
-      'sha256-wlwUEnaHpOR1cOLiJpP3kFt/K2qcjQbzxldrSZDDzp8='
+      %REACT_APP_SHA256_GTM%
       https://www.googletagmanager.com
       https://www.google-analytics.com
       https://ssl.google-analytics.com
@@ -47,6 +47,7 @@
   <!-- End Google Tag Manager -->
   
   <title>React App con GTM</title>
+  <p>test dos: %REACT_APP_TITLE%</p>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
